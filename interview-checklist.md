@@ -38,8 +38,8 @@ For each question, write two or three sentences in your own words, with one real
 1.
 2.
 3.
-4.
+4.The Gemini API call is handled in gemini_client.py. If an API request fails, the system retries up to 3 attempts using exponential backoff, increasing the wait between retries. If all attempts fail, it raises a GeminiAPIError containing the final exception message, so the failure can be handled by the application.
 5.
 6.
-7.
+7.The system tracks API usage through Gemini's usage_metadata, including input tokens, output tokens and total tokens. It also measures response duration in seconds using time.time(). In my first successful response, the API used [X] total tokens and took [Y] seconds.
 8.
