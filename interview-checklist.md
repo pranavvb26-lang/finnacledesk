@@ -36,10 +36,10 @@ Some answers come from what **you** built, and some from the full FinnacleDesk y
 For each question, write two or three sentences in your own words, with one real number or file name from your build.
 
 1.
-2.
+2.The system uses RAG (Retrieval-Augmented Generation) to ground AI responses in the company handbook. It retrieves the most relevant passages using vector similarity search and instructs Gemini to answer using those passages and cite their rule IDs. The found_rule_ids() function validates the cited IDs against the rules actually retrieved, preventing made-up citations such as FIN-099 from being accepted.
 3.
 4.The Gemini API call is handled in gemini_client.py. If an API request fails, the system retries up to 3 attempts using exponential backoff, increasing the wait between retries. If all attempts fail, it raises a GeminiAPIError containing the final exception message, so the failure can be handled by the application.
 5.
-6.
+6.My system uses vector similarity search with a top-k retrieval strategy to find the most relevant handbook passages based on meaning rather than exact keyword matching. It also uses a set in found_rule_ids() to check whether a cited rule ID exists in the retrieved results, avoiding duplicate IDs and making membership checks efficient. These approaches help improve retrieval accuracy and citation reliability.
 7.The system tracks API usage through Gemini's usage_metadata, including input tokens, output tokens and total tokens. It also measures response duration in seconds using time.time(). In my first successful response, the API used [X] total tokens and took [Y] seconds.
 8.
