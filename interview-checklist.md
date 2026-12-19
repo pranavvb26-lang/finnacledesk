@@ -37,7 +37,7 @@ For each question, write two or three sentences in your own words, with one real
 
 1.
 2.The system uses RAG (Retrieval-Augmented Generation) to ground AI responses in the company handbook. It retrieves the most relevant passages using vector similarity search and instructs Gemini to answer using those passages and cite their rule IDs. The found_rule_ids() function validates the cited IDs against the rules actually retrieved, preventing made-up citations such as FIN-099 from being accepted.
-3.
+3.My system uses the `get_my_expense_claims` tool to ensure employees can only access their own expense claims. The tool accepts no inputs, so the AI model cannot specify another employee's ID. Instead, it identifies the asker using `getattr(ctx.request_context.meta, "asker_id", None)`, which is passed by `mcp_runtime.py` through the system's request metadata, never by the AI model. If the asker ID is missing, the tool raises an error before accessing any claims.
 4.The Gemini API call is handled in gemini_client.py. If an API request fails, the system retries up to 3 attempts using exponential backoff, increasing the wait between retries. If all attempts fail, it raises a GeminiAPIError containing the final exception message, so the failure can be handled by the application.
 5.
 6.My system uses vector similarity search with a top-k retrieval strategy to find the most relevant handbook passages based on meaning rather than exact keyword matching. It also uses a set in found_rule_ids() to check whether a cited rule ID exists in the retrieved results, avoiding duplicate IDs and making membership checks efficient. These approaches help improve retrieval accuracy and citation reliability.
